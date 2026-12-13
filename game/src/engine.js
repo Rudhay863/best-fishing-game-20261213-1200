@@ -55,6 +55,10 @@ export class Game {
     this.bestStreak = 0;
     this.weather = WEATHERS[1];
     this.weatherT = 48;
+    // The harbour notice: one species the fishmonger pays double for today.
+    const noticePool = SPECIES.filter((s) => s.rarity === "uncommon" || s.rarity === "rare");
+    this.notice = noticePool[Math.floor(this.rand() * noticePool.length)];
+    this.noticeDone = false;
     this.message = null;
     this.particles = [];
     this.ripples = [];
@@ -374,7 +378,9 @@ export class Game {
     const streakBonus = Math.min(0.64, (this.streak - 1) * 0.08) * (1 + this.gear.creel * 0.5);
     const qualityBonus = hk.quality === "perfect" ? 0.15 : hk.quality === "snatched" ? -0.1 : 0;
     const base = Math.round(hk.weight * sp.valuePerKg);
-    const value = Math.max(2, Math.round(base * (1 + streakBonus + qualityBonus)));
+    const noticeBonus = sp.id === this.notice?.id && !this.noticeDone ? 1 : 0;
+    if (noticeBonus) this.noticeDone = true;
+    const value = Math.max(2, Math.round(base * (1 + streakBonus + qualityBonus + noticeBonus)));
     const lengthCm = Math.round(16 + Math.cbrt(hk.weight) * 34 + rarityRank(sp.rarity) * 3);
     const known = this.speciesLog[sp.id];
     const isNew = !known;
@@ -389,6 +395,7 @@ export class Game {
     const entry = {
       species: sp, weight: hk.weight, lengthCm, value, base,
       streak: this.streak, quality: hk.quality, hour: this.hour, isNew, isBest,
+      notice: noticeBonus > 0,
     };
     this.ledger.unshift(entry);
     this.lastCatch = entry;
@@ -568,6 +575,8 @@ export class Game {
   // Real game states, arranged: the same update and draw paths as play.
   setupShot(name) {
     this.time = 42;
+    this.notice = speciesById({ cast: "bream", fight: "bass", catch: "gurnard", shop: "sole" }[name] || "bream");
+    this.noticeDone = name === "catch";
     if (name === "cast") {
       this.hour = 6.7;
       this.spotId = "kelp";
@@ -611,7 +620,7 @@ export class Game {
       const sp = speciesById("gurnard");
       this.lastCatch = {
         species: sp, weight: 1.72, lengthCm: 44, value: 187, base: 144,
-        streak: 5, quality: "perfect", hour: 13.4, isNew: true, isBest: true,
+        streak: 5, quality: "perfect", hour: 13.4, isNew: true, isBest: true, notice: true,
       };
       this.netFish = { species: sp, x: 468, y: VIEW.surface + 30, len: 168, dir: 1, flop: -0.2 };
       this.ledger = [this.lastCatch,

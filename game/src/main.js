@@ -12,7 +12,7 @@ const els = Object.fromEntries(
   ["clock", "phase", "purse", "goal", "caught", "streak", "weather", "tide",
    "spots", "prompt-title", "prompt-body", "gauge", "gauge-label",
    "gauge-value", "gauge-fill", "gauge-zone", "gauge-note",
-   "catch-card", "panel", "toast", "btn-shop", "btn-log", "btn-help", "btn-sound"]
+   "catch-card", "panel", "toast", "subtitle", "btn-shop", "btn-log", "btn-help", "btn-sound"]
     .map((id) => [id, document.getElementById(id)]));
 
 const params = new URLSearchParams(location.search);
@@ -174,6 +174,7 @@ function showCatchCard(entry) {
     entry.isBest && !entry.isNew ? "your heaviest yet" : null,
     entry.quality === "perfect" ? "perfect hook +15%" : null,
     entry.streak > 1 ? `streak ×${entry.streak}` : null,
+    entry.notice ? "harbour notice — paid double" : null,
   ].filter(Boolean).join(" · ");
   els["catch-card"].innerHTML = `
     <span class="rarity">${sp.rarity}${tags ? ` — ${tags}` : ""}</span>
@@ -531,6 +532,9 @@ function buildView(t) {
 }
 
 function updateHud() {
+  els.subtitle.textContent = game.noticeDone
+    ? `notice filled: ${game.notice.name} paid double`
+    : `harbour notice: ${game.notice.name} pays double today`;
   els.clock.textContent = game.clockText;
   els.phase.textContent = game.phaseName;
   els.purse.textContent = `${game.coins} coins`;

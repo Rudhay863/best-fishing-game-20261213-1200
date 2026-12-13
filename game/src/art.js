@@ -235,6 +235,39 @@ function drawWater(ctx, pal, hour, t, weather, spot) {
     ctx.ellipse(kx + sway * 1.7, VIEW.h - 24 - kh, 9, 15, sway * 0.02, 0, Math.PI * 2);
     ctx.fill();
   }
+  // Seabed dressing: rocks, shells, starfish and rising bubbles.
+  for (let i = 0; i < 16; i++) {
+    const rx = 380 + hash(i + 520) * 860;
+    const ry = VIEW.h - 18 - hash(i + 560) * 26;
+    ctx.fillStyle = "rgba(16,48,52,0.85)";
+    ctx.beginPath();
+    ctx.ellipse(rx, ry, 16 + hash(i + 600) * 30, 8 + hash(i + 640) * 9, 0, Math.PI, 0);
+    ctx.fill();
+  }
+  ctx.fillStyle = "rgba(232,179,75,0.8)";
+  for (let i = 0; i < 5; i++) {
+    const sx = 460 + hash(i + 680) * 720;
+    const sy = VIEW.h - 16 - hash(i + 720) * 14;
+    ctx.save();
+    ctx.translate(sx, sy);
+    ctx.rotate(hash(i + 760) * 3);
+    ctx.beginPath();
+    for (let arm = 0; arm < 5; arm++) {
+      const a = arm / 5 * Math.PI * 2;
+      ctx.ellipse(Math.cos(a) * 7, Math.sin(a) * 4, 8, 3.4, a, 0, Math.PI * 2);
+    }
+    ctx.fill();
+    ctx.restore();
+  }
+  ctx.strokeStyle = "rgba(240,250,246,0.5)";
+  ctx.lineWidth = 1.4;
+  for (let i = 0; i < 22; i++) {
+    const bx = 420 + hash(i + 800) * 800;
+    const by = VIEW.h - 40 - ((hash(i + 840) * 320 + t * (12 + hash(i + 880) * 18)) % 330);
+    ctx.beginPath();
+    ctx.arc(bx + Math.sin(t * 2 + i) * 3, by, 1.6 + hash(i + 920) * 2.6, 0, Math.PI * 2);
+    ctx.stroke();
+  }
   if (weather === "squall") {
     ctx.strokeStyle = "rgba(230,242,244,0.4)";
     ctx.lineWidth = 1.2;
