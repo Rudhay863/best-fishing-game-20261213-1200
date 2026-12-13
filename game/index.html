@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dawn Ledger — one day on the pier at Kelpwater</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage" aria-label="Dawn Ledger fishing game">
+  <canvas id="sea" width="1280" height="720"></canvas>
+
+  <header id="topbar">
+    <div class="brand">
+      <h1>Dawn Ledger</h1>
+      <p id="subtitle">one day on the pier at Kelpwater</p>
+    </div>
+    <div class="meters" aria-live="polite">
+      <div class="meter"><span class="k">clock</span><strong id="clock">06:10</strong><span id="phase">first light</span></div>
+      <div class="meter"><span class="k">purse</span><strong id="purse">40 coins</strong><span id="goal">ledger goal 450</span></div>
+      <div class="meter"><span class="k">caught</span><strong id="caught">0 fish</strong><span id="streak">no streak yet</span></div>
+      <div class="meter"><span class="k">water</span><strong id="weather">glass calm</strong><span id="tide">tide rising</span></div>
+    </div>
+    <nav class="tools" aria-label="game panels">
+      <button id="btn-shop" type="button">Tackle shop <kbd>B</kbd></button>
+      <button id="btn-log" type="button">Day ledger <kbd>L</kbd></button>
+      <button id="btn-help" type="button">How to fish <kbd>H</kbd></button>
+      <button id="btn-sound" type="button">Sound on <kbd>M</kbd></button>
+    </nav>
+  </header>
+
+  <div id="spots" role="tablist" aria-label="fishing spots"></div>
+
+  <section id="prompt" aria-live="polite">
+    <strong id="prompt-title">Aim with the mouse</strong>
+    <span id="prompt-body">Hold mouse or Space to charge the cast, release to throw. Keys 1 to 4 change spot.</span>
+  </section>
+
+  <section id="gauge" hidden>
+    <div class="gauge-head"><span id="gauge-label">cast power</span><strong id="gauge-value">0%</strong></div>
+    <div class="gauge-track"><div id="gauge-fill"></div><div id="gauge-zone"></div></div>
+    <p id="gauge-note">release in the pale band for a clean throw</p>
+  </section>
+
+  <section id="catch-card" hidden aria-live="polite"></section>
+  <section id="panel" hidden></section>
+  <div id="toast" hidden></div>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
